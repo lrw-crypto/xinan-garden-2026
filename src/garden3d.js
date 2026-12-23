@@ -9,6 +9,7 @@ import {AUTO,BOUND,CUSHIONS,NAMES,PAV,SAGE,STAND,TAG_AT,Walker,clamp,groundY,inP
 
 const ICON=['🌸','🎋','🌿','✨','📐'];
 const NEAR=9,FAR=46;
+const CALM=8000; // 多久沒有人動、也沒有操作，就把畫面更新減半（花瓣、錦鯉照樣動），手機比較不燙
 const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
 const HUD=[['jump','跳躍','M12 4 6 11h4v5h4v-5h4zM7 20h10'],['home','找自己','M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 7.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z'],['mode','拖曳：平移','M12 3v18M3 12h18M9.5 5.5 12 3l2.5 2.5M9.5 18.5 12 21l2.5-2.5M5.5 9.5 3 12l2.5 2.5M18.5 9.5 21 12l-2.5 2.5'],['spin','旋轉視角','M19.5 12a7.5 7.5 0 1 1-2.4-5.5M17.8 2.8v4.4h-4.4'],['in','放大','M12 5v14M5 12h14'],['out','縮小','M5 12h14']];
 const PAGE='<canvas class="g3-canvas" aria-label="輔導寺 3D 庭院"></canvas><div class="g3-labels"></div><div class="g3-hint"></div><button type="button" class="g3-prompt" hidden></button><div class="g3-toast" role="status" hidden></div><div class="g3-cheer" hidden><p></p><div><button type="button" data-cheer="💪 加油">加油</button><button type="button" data-cheer="💛 謝謝">謝謝</button><button type="button" data-cheer="🌷 陪伴">陪伴</button><button type="button" data-cheer="" aria-label="取消">×</button></div></div><div class="g3-swipe" hidden><p></p><div class="g3-pips" aria-hidden="true"></div><button type="button">接引聖光</button></div><div class="g3-hud">'+HUD.map(([act,label,d])=>'<button type="button" data-act="'+act+'" aria-label="'+label+'" title="'+label+'">'+svg(d)+'<span>'+label+'</span></button>').join('')+'</div>';
@@ -57,14 +58,14 @@ export class Garden3D{
  const r=this.renderer;this.placeCamera(1);this.castLight();await rest();
  // 挖空用的材質也先編譯好，走到樹後面時才不會頓一下
  await r.compileAsync(this.scene,this.camera).catch(()=>{});this.carve(true);await r.compileAsync(this.scene,this.camera).catch(()=>{});this.carve(false);
- this.last=performance.now();this.frame(this.last/1000,.016);this.host.classList.remove('g3-loading');
+ this.last=this.stir=performance.now();this.frame(this.last/1000,.016);this.host.classList.remove('g3-loading');
  const loop=now=>{this.raf=requestAnimationFrame(loop);
   if(document.hidden){this.away=true;return}
   // 從別的分頁回來：大家直接出現在目前的位置，自己也走完剛才的路
   if(this.away){this.away=false;this.people.snap(this.players,this.uid);this.stepMe(now/1000,Math.min(60,(now-this.last)/1000));this.last=now;this.pace.reset();return}
-  // 視窗開著時背景每秒約 15 幀就夠；高更新率螢幕每兩幀畫一次，省電
-  const gap=now-this.last,quiet=this.opts.quiet?.();if(gap<(quiet?62:10.5))return;
-  if(quiet)this.pace.reset();else if(this.pace.frame(gap)){this.resize();if(this.pace.lite)this.lighten()}
+  // 視窗開著時背景每秒約 15 幀、沒有動靜時約 30 幀就夠；高更新率螢幕每兩幀畫一次，省電
+  const gap=now-this.last,quiet=this.opts.quiet?.(),calm=now-this.stir>CALM;if(gap<(quiet?62:calm?30:10.5))return;
+  if(quiet||calm)this.pace.reset();else if(this.pace.frame(gap)){this.resize();if(this.pace.lite)this.lighten()}
   this.last=now;this.frame(now/1000,Math.min(.1,gap/1000))};
  this.raf=requestAnimationFrame(loop)}
  /** 畫一次影子圖，再把地面連同影子烘成一張圖；繪圖環境被系統收回再恢復時也要重做。 */
@@ -136,6 +137,7 @@ export class Garden3D{
  this.closeCheer();const g=this.groundAt(x,y);if(g)this.walkTo(g[0],g[1])};
  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  c.addEventListener('wheel',e=>{e.preventDefault();this.zoom(Math.exp(clamp(e.deltaY*(e.deltaMode?30:1),-120,120)*.0011))},{passive:false});
+ const wake=()=>{this.stir=performance.now()};for(const e of ['pointerdown','pointermove','wheel'])this.host.addEventListener(e,wake,{passive:true});window.addEventListener('keydown',wake);
  const typing=()=>document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
  const KEY={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
  window.addEventListener('keydown',e=>{if(typing()||!this.uid||e.ctrlKey||e.metaKey||e.altKey)return;if(KEY[e.code]){this.keys.add(KEY[e.code]);e.preventDefault()}else if(e.code==='Space'){this.doJump();e.preventDefault()}else if(e.code==='KeyE'&&this.near>=0)this.interact(this.near)});
@@ -210,7 +212,8 @@ export class Garden3D{
  // 跳躍只是自己畫面上的動作，不會同步給別人
  const j=this.jump;if(j.v||j.y){j.y+=j.v*dt;j.v-=18*dt;if(j.y<=0){j.y=0;j.v=0}}
  this.placeCamera(dt,me);
- this.people.update({players:this.players,uid:this.uid,me:this.me,moved,t,dt,camera:this.camera,cam:this.cam,jump:j.y});
+ const lively=this.people.update({players:this.players,uid:this.uid,me:this.me,moved,t,dt,camera:this.camera,cam:this.cam,jump:j.y});
+ if(lively||j.y||this.intro||this.view||this.sage.writing||this.spinTo!==undefined)this.stir=performance.now();
  this.uncover(dt,me);this.scenes(t,dt);
  this.renderer.render(this.scene,this.camera);this.updateLabels()}
  placeCamera(dt,me){
