@@ -35,7 +35,7 @@ modal.addEventListener('cancel',e=>{if(!entered)e.preventDefault()});
 modal.addEventListener('close',()=>{if(!entered)modal.showModal()});
 
 // 先讓歡迎畫面的圖片載完（最多等 1.5 秒），再開始載入比較大的 3D 與連線程式
-const pictures=Promise.all(Array.from(modal.querySelectorAll('img'),img=>img.decode().catch(()=>{})));
+const pictures=Promise.all(Array.from(modal.querySelectorAll<HTMLImageElement>('.student-choice img'),img=>img.decode().catch(()=>{})));
 const ready=Promise.race([pictures,new Promise(done=>setTimeout(done,1500))]);
 const garden=ready.then(()=>import('./garden3d.js')).then(({Garden3D})=>new Garden3D($('#garden'),{assetBase:import.meta.env.BASE_URL,figures,quiet:()=>modal.open}));
 const activities=ready.then(()=>import('./activities'));
