@@ -1,184 +1,253 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800&display=swap');
-:root{font-family:'Noto Sans TC',sans-serif;color:#554a3b;background:#faf5e8;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:16px;padding:12px 18px;background:#638a75;color:white;font-weight:600}button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:wait}input,select,textarea{width:100%;border:1px solid #d8cebb;background:#fffdf7;border-radius:12px;padding:12px;color:#554a3b}label{display:block;margin:14px 0}header{display:flex;align-items:center;justify-content:space-between;padding:16px 5%;border-bottom:1px solid #e9dfca}h1{font-size:23px;margin:0}header small{display:block;font-size:11px;letter-spacing:2px;margin-top:5px}#status{font-size:13px;max-width:48%;text-align:right}main{max-width:1160px;margin:auto;padding:22px}h2{font-size:25px;margin:4px 0 8px}.intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.eyebrow{font-size:11px;letter-spacing:3px;color:#8a9b7c}.muted{font-size:13px;color:#827968}#garden{border-radius:28px;overflow:hidden;background:#e9eedb;box-shadow:0 12px 35px #6b715017;touch-action:none}canvas{display:block;width:100%!important;height:auto!important}.places{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}.places button{background:#fffdf7;color:#5b6953;border:1px solid #e4dfce;min-height:74px}.places span{display:block;font-size:11px;margin-top:5px;color:#8b8273}footer{text-align:center;font-size:12px;color:#968a75;padding:25px}dialog{border:1px solid #e2d8c6;border-radius:26px;background:#fffaf0;color:#554a3b;width:min(470px,92vw);padding:26px;box-shadow:0 20px 100px #3334}dialog::backdrop{background:#384b4266;backdrop-filter:blur(5px)}dialog h2{margin-bottom:18px}.close{float:right;background:#eee4d4;color:#675c49;padding:6px 12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.card{background:#f5e9db;padding:20px;border-radius:18px;line-height:1.9;margin:16px 0}.wish{padding:12px;border-bottom:1px dashed #d7c4b6;overflow-wrap:anywhere}#notice{min-height:24px;font-size:13px;color:#9b634e}progress{width:100%;accent-color:#82aa91}.shake{animation:shake .15s infinite alternate}@keyframes shake{to{transform:rotate(14deg)}}.breath{width:90px;height:90px;border-radius:50%;background:#b8d4c2;margin:25px auto;animation:breath 8s infinite}@keyframes breath{50%{transform:scale(1.4);background:#e9bfc5}}@media(max-width:600px){main{padding:15px 10px}.intro{padding:0 8px}.intro .muted{max-width:130px}.places{grid-template-columns:repeat(3,1fr);gap:7px}.places button{padding:10px 5px;font-size:13px}h2{font-size:21px}header{padding:14px}header small{letter-spacing:0}dialog{padding:22px}}
+/* 輔導寺：整站樣式。順序是基本元素 → 頁首 → 版面 → 庭院 → 漫遊指南 → 視窗 → 五項互動 → 3D 導覽頁 → 各種螢幕。 */
+@font-face{font-family:"Garden Serif";src:url('./fonts/garden-serif.woff2') format('woff2');font-weight:900;font-display:swap}
+:root{
+  --ink:#64475a;--soft:#8f7885;--plum:#84586f;--deep:#6a3350;--rose:#aa7795;--line:#ead8dc;--paper:#fffaf5;--leaf:#54745a;
+  --head:62px;
+  --sans:"PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC","Heiti TC",system-ui,sans-serif;
+  --serif:"Garden Serif","Noto Serif TC","Songti TC",var(--sans);
+  font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 8% 0%,#fce4ec88,transparent 40%),radial-gradient(ellipse at 95% 50%,#e0eedc88,transparent 50%),var(--paper)}
+h1,h2{font-family:var(--serif);font-weight:900;margin:0}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:16px;padding:12px 20px;background:var(--rose);color:#fff;font-weight:600;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.55;cursor:default}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.05)}}
+button.soft{background:#eee4d4;color:#675c49}
+input,select,textarea{width:100%;border:1px solid #d8cebb;background:#fffdf7;border-radius:12px;padding:11px 12px;color:inherit}
+textarea{display:block;resize:vertical;line-height:1.7}
+label{display:block;margin:12px 0}
+.muted{font-size:13px;line-height:1.7;color:#8b7a72}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:2px;color:#a8788c}
+:focus-visible{outline:3px solid #517eab;outline-offset:2px}
 
-/* A warm temple courtyard, framed like an illustrated garden journal. */
-:root{color:#64475a;background:#fff9f3}
-body{background:radial-gradient(ellipse at 8% 0%,#fce4ec88,transparent 40%),radial-gradient(ellipse at 95% 50%,#e0eedc88,transparent 50%),#fffaf5}
-header{background:#fffaf5ed;border-bottom:1px solid #ead8dc;padding:19px 4%;gap:20px}
-h1{color:#84586f;letter-spacing:2px;font-weight:800}
-header small{color:#8c9276;letter-spacing:2px}
-#status{background:#edf3e6;border:1px solid #d8e5cc;color:#54745a;border-radius:24px;padding:10px 17px}
-main{max-width:1480px;padding:30px 28px;display:grid;grid-template-columns:minmax(0,1fr) 238px;column-gap:22px;align-items:start}
-.intro{grid-column:1/-1;padding:0 6px;margin-bottom:24px}
-.intro h2{font-size:29px;color:#715064;letter-spacing:2px;margin-top:9px}
-.eyebrow{color:#a8788c;letter-spacing:2px;font-size:10px;font-weight:600}
-.intro .muted{line-height:1.9;color:#928276}
-#garden{border:6px solid #fffdf7;border-radius:24px;box-shadow:0 12px 45px #87674520,0 0 0 1px #e8d9d1;min-width:0;background:#ecedcc}
-.places{display:flex;flex-direction:column;gap:12px;margin:0;padding:19px 14px;background:#fffafb;border:1px solid #e8d6df;border-radius:23px;box-shadow:0 8px 28px #8867790a}
-.places::before{content:'小院漫遊指南';font-size:19px;font-weight:800;letter-spacing:2px;color:#7d506a;padding:2px 7px 9px}
-.places::after{content:'每一站，都有一份溫柔等著你。';font-size:11px;line-height:1.8;text-align:center;color:#a08a98;padding:8px 0 2px}
-.places button{background:linear-gradient(120deg,#fffaf3,#f7e8f0);color:#794e68;border:1px solid #e9d4df;border-radius:15px;min-height:72px;text-align:left;padding:16px;transition:transform .2s,box-shadow .2s}
-.places button:nth-child(2n){background:linear-gradient(120deg,#fffdf2,#edf3e5)}
-.places button:hover{transform:translateY(-2px);box-shadow:0 7px 15px #89637b18}
-.places span{color:#9d8791;font-weight:400;line-height:1.7}
-#notice{grid-column:1/-1;margin:18px 8px 0}
-footer{border-top:1px solid #efe1dd;line-height:1.9;margin:5px 28px;padding:22px;color:#ac929d}
-dialog{border-color:#dfc5d2;background:#fffbf6}
-button{background:#aa7795}
-@media(max-width:1000px){main{display:block;padding:22px 16px}.places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:18px;padding:12px;gap:8px}.places::before,.places::after{display:none}.places button{font-size:12px;padding:12px 8px;text-align:center}.places span{font-size:10px}}
-@media(max-width:600px){header{padding:14px 12px;gap:8px}h1{font-size:20px;letter-spacing:1px}header small{font-size:9px;letter-spacing:0}#status{font-size:10px;padding:8px 10px}main{padding:20px 9px}.intro{display:block;padding:0 8px;margin-bottom:17px}.intro h2{font-size:23px;letter-spacing:1px}.intro .muted{max-width:none;font-size:12px;margin:10px 0}.intro .muted br{display:none}.eyebrow{font-size:8px;letter-spacing:1px}#garden{border-width:3px;border-radius:18px}.places{grid-template-columns:repeat(3,minmax(0,1fr));padding:9px;border-radius:19px}.places button{font-size:12px;min-height:78px}.places span{font-size:10px}footer{font-size:10px;margin:5px 15px}}
-@media(prefers-reduced-motion:reduce){.places button{transition:none}}
-.student-options{display:flex;gap:14px;justify-content:center;margin:16px 0}
-.student-choice{flex:1;max-width:165px;display:flex;flex-direction:column;align-items:center;gap:9px;background:linear-gradient(140deg,#fff6e7,#f3e8f1);color:#79586c;border:2px solid transparent;padding:12px;border-radius:20px}
-.student-choice img{display:block;width:100%;height:145px;object-fit:contain;filter:drop-shadow(0 5px 4px #5a4f5120)}
-.student-choice span{font-size:12px}
-.student-choice[aria-pressed=true]{border-color:#ac7593;box-shadow:0 0 0 3px #e7cedc66}
-.student-choice:focus-visible{outline:3px solid #517eab;outline-offset:3px}
-@media(max-height:800px){.student-choice img{height:110px}dialog{max-height:90dvh;overflow:auto}.student-options{margin:8px 0}}
-.student-portrait{position:relative;display:block;height:145px;max-width:100%;flex-shrink:0}
-.student-choice .student-body{display:block;width:100%;height:100%;object-fit:fill}
-.student-choice .student-emblem{position:absolute;height:auto;max-width:none;object-fit:contain;transform:translate(-50%,-50%);filter:none;pointer-events:none}
-@media(max-height:800px){.student-portrait{height:110px}}
+/* ── 頁首 ── */
+header{height:var(--head);display:flex;align-items:center;gap:14px;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));background:#fffaf5ed;border-bottom:1px solid var(--line)}
+.brand h1{font-size:25px;line-height:1.1;letter-spacing:3px;color:var(--plum)}
+.brand small{display:block;margin-top:4px;font-size:11px;letter-spacing:1.5px;color:#8c9276;white-space:nowrap}
+.motto{flex:1;min-width:0;margin:0 0 0 clamp(6px,2.4vw,40px);font-size:clamp(14px,1.45vw,19px);letter-spacing:1px;color:#715064;white-space:nowrap}
+.motto span{margin-left:1.2em;color:#8c7a86}
+.tour-link{padding:8px 15px;border-radius:99px;background:#fff6ee;border:1px solid #ecd3dd;color:#7d506a;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+#status{padding:8px 15px;border-radius:99px;background:#edf3e6;border:1px solid #d8e5cc;color:var(--leaf);font-size:13px;white-space:nowrap}
 
-/* School emblem in the header: the uploaded file, only scaled. */
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand-emblem{width:46px;height:46px;object-fit:contain;flex-shrink:0}
-@media(max-width:600px){.brand{gap:8px}.brand-emblem{width:36px;height:36px}}
+/* ── 版面：庭院和指南剛好填滿第一個畫面 ── */
+main{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:14px;height:calc(100vh - var(--head));height:calc(100dvh - var(--head));min-height:430px;padding:12px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left))}
+footer{margin:0 28px;padding:18px 0 22px;border-top:1px solid #efe1dd;text-align:center;font-size:12px;line-height:1.9;color:#a08a95}
+.stage{position:relative;min-width:0;min-height:0}
+#notice{position:absolute;left:50%;bottom:66px;z-index:4;width:max-content;max-width:min(88%,560px);margin:0;padding:10px 18px;border-radius:16px;background:#fffaf3f5;border:1px solid #ecd3c4;box-shadow:0 6px 20px #7a4b5a2b;color:#8a5344;font-size:14px;line-height:1.6;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .35s,transform .35s,visibility .35s;pointer-events:none}
+#notice.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
-/* Wishing tree: a branch inside the dialog where each new card rises and hangs. */
+/* ── 庭院：畫布、名牌、操作按鈕與浮在上面的小面板 ── */
+.g3{position:relative;overflow:hidden;overflow:clip;background:linear-gradient(#ffe6dc,#ffeee2 30%,#b9dc9c 62%,#a5d888);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#garden{height:100%;border:5px solid #fffdf7;border-radius:24px;box-shadow:0 12px 45px #87674520,0 0 0 1px #e8d9d1}
+.g3-canvas,.g3-poster,.g3-labels{position:absolute;inset:0;width:100%;height:100%}
+.g3-canvas{display:block;cursor:pointer}
+.g3-poster{z-index:1;pointer-events:none;transition:opacity .8s,visibility .8s}
+.g3-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.g3:not(.g3-loading,.g3-failed) .g3-poster{opacity:0;visibility:hidden}
+.g3-wait{position:absolute;left:50%;bottom:18px;z-index:2;margin:0;padding:8px 18px;border-radius:99px;background:#fffaf3ee;color:#7d506a;font-size:14px;transform:translateX(-50%);white-space:nowrap;animation:breathe 1.6s ease-in-out infinite alternate}
+.g3:not(.g3-loading) .g3-wait,.g3-loading .g3-hud,.g3-loading .g3-hint{display:none}
+@keyframes breathe{from{opacity:.55}}
+.g3-labels{overflow:hidden;overflow:clip;pointer-events:none}
+.g3-tag{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}
+.g3-name{padding:2px 8px;border-radius:10px;background:#fff9edee;color:#51403f;font-size:12px;font-weight:600}
+.g3-status{padding:2px 7px;border-radius:10px;background:#fff6e9ee;color:#6b4560;font-size:11px}
+.g3-status.g3-word{padding:3px 12px;border-radius:14px;background:#fff3f6f2;border:1px solid #f3c1cf;color:#c2475f;font-size:17px;font-weight:800;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}}
+.g3-spot{position:absolute;left:0;top:0;padding:7px 13px;border-radius:16px;background:#fff8f1f2;border:1px solid #ecd3dd;box-shadow:0 3px 10px #7a4b5a22;color:#6a4057;font-size:13px;white-space:nowrap;pointer-events:auto}
+.g3-hud{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.g3-hud button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 13px;border-radius:15px;background:#fffaf3ee;border:1px solid #e6d3da;color:#6a4b5c;font-size:13px}
+.g3-hud svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.g3-hud [data-act=spin] span,.g3-hud [data-act=in] span,.g3-hud [data-act=out] span{display:none}
+.g3-hud [data-act=spin],.g3-hud [data-act=in],.g3-hud [data-act=out]{padding:0}
+.g3-hint{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 470px);padding:6px 12px;border-radius:13px;background:#fff8e9e6;color:#66563f;font-size:12px;line-height:1.6;pointer-events:none;transition:opacity .6s}
+.g3-hint.g3-seen{opacity:0}
+.g3-prompt,.g3-swipe,.g3-cheer,.g3-med{position:absolute;left:50%;top:14px;z-index:3;width:max-content;transform:translateX(-50%)}
+.g3-prompt{padding:12px 24px;border-radius:22px;font-size:15px;box-shadow:0 6px 18px #7a4b5a44;white-space:nowrap}
+.g3-swipe,.g3-cheer{max-width:92%;padding:12px 18px;text-align:center;border-radius:20px}
+.g3-swipe{background:#fffaf0f5;border:1px solid #ecd9a8;box-shadow:0 8px 24px #b8923a33}
+.g3-swipe p{margin:0 0 4px;font-size:15px;font-weight:600;color:#7a5a2a}
+.g3-swipe button{padding:9px 20px;background:#e9b949;color:#5a4012;font-size:14px}
+.g3-pips{margin-bottom:8px;font-size:20px;letter-spacing:8px;color:#e2a83a}
+.g3-cheer{padding:10px 14px;background:#fffaf5f5;border:1px solid #ecd3dd;box-shadow:0 8px 24px #7a4b5a33}
+.g3-cheer p{margin:0 0 8px;font-size:14px;font-weight:600;color:#6a4057}
+.g3-cheer div{display:flex;gap:8px;justify-content:center}
+.g3-cheer button{padding:10px 16px;font-size:15px;white-space:nowrap}
+.g3-cheer button[data-cheer=""]{padding:10px 14px;background:#eee4d4;color:#675c49}
+.g3-med{display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:22px;background:#fbfff9f2;border:1px solid #cfe3d2;box-shadow:0 8px 24px #4d7a5a2b;white-space:nowrap}
+.g3-med b{font-size:14px;color:#4f7a5c}
+.g3-med p{margin:2px 0 0;font-size:13px;color:#5d6b5c;font-variant-numeric:tabular-nums}
+.g3-med button{padding:9px 16px;border-radius:14px;background:#e3efe3;color:#4f6b55;font-size:13px}
+.breath{display:grid;place-items:center;width:36px;height:36px;margin:6px 8px;border-radius:50%;background:#b8d4c2;animation:breath 8s ease-in-out infinite}
+.breath span{font-size:13px;font-weight:700;color:#3f6650}
+@keyframes breath{50%{transform:scale(1.4);background:#e9bfc5}}
+.g3-toast{position:absolute;left:50%;top:38%;z-index:5;width:max-content;max-width:86%;padding:14px 22px;border-radius:18px;background:#5b4a55ee;box-shadow:0 10px 30px #0003;color:#fff;font-size:16px;font-weight:600;line-height:1.6;text-align:center;transform:translate(-50%,-50%);pointer-events:none}
+.g3-failed .g3-hud,.g3-failed .g3-canvas{display:none}
+.g3-failed .g3-hint{z-index:2;max-width:calc(100% - 20px);font-size:14px}
+
+/* ── 小院漫遊指南 ── */
+.places{display:flex;flex-direction:column;gap:9px;min-height:0;padding:16px 13px 13px;border-radius:24px;background:#fffafb;border:1px solid #e8d6df;box-shadow:0 8px 28px #8867790a}
+.places h2{padding:0 6px 4px;font-size:19px;letter-spacing:2px;color:#7d506a}
+.places button{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;padding:clamp(6px,1.35vh,13px) 11px;border-radius:15px;background:linear-gradient(120deg,#fffaf3,#f7e8f0);border:1px solid #e9d4df;color:#794e68;text-align:left;transition:transform .2s,box-shadow .2s}
+.places button:nth-of-type(2n){background:linear-gradient(120deg,#fffdf2,#edf3e5)}
+.places i{grid-row:1/3;font-size:21px;font-style:normal;text-align:center}
+.places b{font-size:15.5px}
+.places small{font-size:11.5px;font-weight:400;line-height:1.6;color:#94808a}
+@media(hover:hover){.places button:hover{transform:translateY(-2px);box-shadow:0 7px 15px #89637b18}}
+.places .qr{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px;background:#fffdf8;border:1px dashed #e3c7d4;cursor:zoom-in}
+.qr img{flex:0 1 190px;min-height:0;width:auto;max-width:100%;aspect-ratio:1;border-radius:10px}
+.qr span{font-size:14.5px;font-weight:800;letter-spacing:1.5px;color:#7d506a}
+.qr-large{display:block;width:min(70vh,100%);height:auto;margin:0 auto}
+
+/* ── 視窗 ── */
+dialog{width:min(480px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:24px;border:1px solid #dfc5d2;border-radius:26px;background:#fffbf6;color:#554a3b;box-shadow:0 24px 80px #3a243055}
+dialog::backdrop{background:#4b39445c}
+dialog[open]{animation:rise .3s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+dialog h2{margin:0 0 14px;padding-right:44px;font-size:24px;letter-spacing:1px;color:#5b3f51}
+dialog p{line-height:1.7}
+.close{float:right;width:38px;height:38px;padding:0;border-radius:13px;background:#eee4d4;color:#675c49;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.card{margin:16px 0;padding:18px 20px;border-radius:18px;background:#f5e9db;line-height:1.9}
+dialog:has(.qr-large){width:min(660px,calc(100vw - 24px))}
+
+/* 歡迎畫面：左邊填暱稱，右邊選造型；手機改成一欄，按鈕固定在下緣 */
+.welcome{width:min(860px,calc(100vw - 24px));padding:0}
+.welcome form{display:grid;grid-template:'top looks' auto 'name looks' auto 'halo looks' auto 'me looks' minmax(0,1fr) 'go looks' auto / 292px minmax(0,1fr);column-gap:26px;padding:26px;outline:0}
+.welcome .top{grid-area:top}
+.welcome h2{margin:6px 0 4px;padding:0;font-size:29px}
+.welcome .top p{margin:0;color:#8b7a72}
+.student-options{grid-area:looks;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.student-choice{position:relative;flex:0 0 calc(25% - 7px);margin:0;cursor:pointer}
+.student-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.student-choice .tile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 4px 7px;border:2px solid transparent;border-radius:18px;background:linear-gradient(140deg,#fff6e7,#f3e8f1);color:#79586c;font-size:12.5px;font-weight:600;transition:transform .15s}
+.student-choice img{display:block;width:auto;height:clamp(84px,17vh,128px)}
+.student-choice input:checked+.tile{border-color:#ac7593;box-shadow:0 0 0 3px #e7cedc88;transform:translateY(-1px)}
+.student-choice input:focus-visible+.tile,.halo input:focus-visible+span{outline:3px solid #517eab;outline-offset:2px}
+.field{grid-area:name;margin:22px 0 0;font-size:14px;font-weight:600}
+.field input{margin-top:6px;padding:13px 14px;font-size:17px;font-weight:400}
+.halo{grid-area:halo;display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:0;border:0;font-size:14px;font-weight:600}
+.halo legend{float:left;padding:0;margin-right:4px;white-space:nowrap}
+.halo label{position:relative;margin:0;cursor:pointer}
+.halo input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.halo span{display:block;width:32px;height:32px;border:3px solid #fffbf6;border-radius:50%;background:var(--halo);box-shadow:0 0 0 1px #d9c6cf}
+.halo input:checked+span{box-shadow:0 0 0 3px var(--deep)}
+.preview{grid-area:me;position:relative;min-height:0;overflow:hidden}
+.preview img{position:absolute;left:50%;bottom:9px;width:auto;height:min(100% - 12px,196px);transform:translateX(-50%)}
+.preview i{position:absolute;left:50%;bottom:2px;width:104px;height:34px;border:4px solid var(--halo);border-radius:50%;background:radial-gradient(#33414126,transparent 70%);transform:translateX(-50%)}
+.enter{grid-area:go;margin-top:14px}
+.enter button{width:100%;padding:15px 12px;font-size:17px}
+.enter p{margin:9px 0 0}
+#login-error{color:#b04a5a;font-size:14px}
+#login-error:empty{display:none}
+
+/* ── 五項互動 ── */
 .branch{position:relative;height:78px;margin:4px 0 12px;border-top:7px solid #9b7250;border-radius:6px 40px 0 0;background:radial-gradient(ellipse at 30% -10%,#cfe5b4 0,transparent 62%),radial-gradient(ellipse at 75% -20%,#ffd9e4 0,transparent 55%)}
-.hung{position:absolute;top:0;width:26px;height:44px;margin-top:14px;background:#ffe3ea;border:1px solid #e59aae;border-radius:5px;color:#a4526c;font-size:13px;font-weight:800;display:grid;place-items:center;transform-origin:50% -14px;animation:hang .9s ease-out,sway 3.2s .9s ease-in-out infinite alternate}
+.hung{position:absolute;top:0;display:grid;place-items:center;width:26px;height:44px;margin-top:14px;border:1px solid #e59aae;border-radius:5px;background:#ffe3ea;color:#a4526c;font-size:13px;font-weight:800;transform-origin:50% -14px;animation:hang .9s ease-out,sway 3.2s .9s ease-in-out infinite alternate}
 .hung::before{content:'';position:absolute;left:50%;top:-15px;height:14px;border-left:2px solid #c0504d}
 @keyframes hang{from{transform:translateY(120px) rotate(18deg);opacity:0}60%{opacity:1}to{transform:none}}
 @keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-
-/* Fortune tube drawn in CSS: sticks rattle while shaking, one rises when drawn. */
-.tube-wrap{display:flex;justify-content:center;height:128px;align-items:flex-end;margin:6px 0 2px}
-.tube{position:relative;width:74px;height:86px;background:linear-gradient(90deg,#b9794f,#d79a6a 45%,#a9683f);border-radius:8px 8px 20px 20px;border-top:6px solid #8d5632;transform-origin:50% 100%;display:grid;place-items:center}
-.tube b{color:#fff3df;font-size:24px;background:#b23a3a;border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
-.tube i{position:absolute;bottom:80px;width:7px;height:34px;background:#f0d9a8;border:1px solid #c9a56c;border-radius:3px 3px 0 0;transition:transform .5s ease-out}
+.who{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;margin:12px 0;padding:0;border:0}
+.who label{position:relative;margin:0;cursor:pointer}
+.who input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.who span{display:block;height:100%;padding:10px 13px;border:2px solid #e6d9cc;border-radius:14px;background:#fffdf7;font-size:12.5px;line-height:1.5;color:#8b7a72}
+.who b{display:block;font-size:15px;color:#5b3f51}
+.who input:checked+span{border-color:#ac7593;background:#fdf1f6}
+.who input:focus-visible+span{outline:3px solid #517eab;outline-offset:2px}
+#wishes{margin-top:16px;font-size:14px;color:#8b7a72}
+.wish{padding:11px 4px;border-bottom:1px dashed #d7c4b6;color:#554a3b;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+#wish-msg{margin:10px 0;font-size:14px;line-height:1.7;color:#b04a5a}
+#wish-msg:empty{margin:0;height:14px}
+#wish-msg.care{padding:18px 14px;border:1px solid #f0d2a8;border-radius:14px;background:#fff3e6;color:#7a5326;font-size:18px;font-weight:700;text-align:center}
+.tube-wrap{display:flex;justify-content:center;align-items:flex-end;height:128px;margin:6px 0 2px}
+.tube{position:relative;display:grid;place-items:center;width:74px;height:86px;border-top:6px solid #8d5632;border-radius:8px 8px 20px 20px;background:linear-gradient(90deg,#b9794f,#d79a6a 45%,#a9683f);transform-origin:50% 100%}
+.tube b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#b23a3a;color:#fff3df;font-family:var(--serif);font-size:23px}
+.tube i{position:absolute;bottom:80px;width:7px;height:34px;border:1px solid #c9a56c;border-radius:3px 3px 0 0;background:#f0d9a8;transition:transform .5s ease-out}
 .tube i:nth-child(1){left:14px;transform:rotate(-9deg)}.tube i:nth-child(2){left:27px;height:40px}.tube i:nth-child(3){left:40px;height:36px;transform:rotate(5deg)}.tube i:nth-child(4){left:53px;transform:rotate(11deg)}
+.tube.shake{animation:shake .15s infinite alternate}
 .tube.shake i{animation:rattle .12s infinite alternate}
 .tube.drawn i:nth-child(2){transform:translateY(-24px);background:#ffe9a8}
+@keyframes shake{to{transform:rotate(14deg)}}
 @keyframes rattle{to{margin-bottom:5px}}
-
-/* Blessing hut queue shown as a row of name tags. */
 .queue-line{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.queue-person{font-size:12px;padding:5px 10px;border-radius:14px;background:#f1ece2;color:#6b5c4c}
+.queue-person{padding:5px 11px;border-radius:14px;background:#f1ece2;color:#6b5c4c;font-size:13px}
 .queue-person.me{background:#f6dfe8;color:#8a4c69;font-weight:600}
-.card.bless{background:linear-gradient(135deg,#fff3d6,#fbe3ec);border:1px solid #ecd2a8;animation:glow 1.2s ease-out}
+.card.bless{border:1px solid #ecd2a8;background:linear-gradient(135deg,#fff3d6,#fbe3ec);animation:glow 1.2s ease-out}
 @keyframes glow{from{transform:scale(.92);opacity:0;box-shadow:0 0 0 0 #ffe28c}to{box-shadow:0 0 28px 2px #ffe28c66}}
-@media(prefers-reduced-motion:reduce){.hung,.tube.shake,.tube.shake i,.card.bless{animation:none}}
-
-/* ── 3D 庭院：畫布、人物名牌、景點標籤與操作按鈕 ── */
-.g3{position:relative;height:clamp(420px,68vh,780px);touch-action:none;user-select:none;-webkit-user-select:none}
-.g3 .g3-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:pointer}
-.g3-labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.g3-tag{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;will-change:transform}
-.g3-name{font-size:12px;font-weight:600;background:#fff9edee;color:#51403f;padding:2px 8px;border-radius:10px}
-.g3-status{font-size:11px;background:#fff6e9ee;color:#6b4560;padding:2px 7px;border-radius:10px}
-.g3-status[hidden]{display:none}
-.g3 .g3-spot{position:absolute;left:0;top:0;pointer-events:auto;font-size:13px;font-weight:600;padding:7px 13px;border-radius:16px;background:#fff8f1f2;color:#6a4057;border:1px solid #ecd3dd;box-shadow:0 3px 10px #7a4b5a22;white-space:nowrap;will-change:transform}
-.g3-hud{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(2,auto);gap:6px}
-.g3 .g3-hud button{padding:8px 12px;font-size:13px;font-weight:600;border-radius:14px;background:#fffaf3ee;color:#6a4b5c;border:1px solid #e6d3da;min-width:44px;min-height:40px}
-.g3 .g3-prompt{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:12px 22px;border-radius:22px;font-size:15px;background:#aa7795;color:#fff;box-shadow:0 6px 18px #7a4b5a44;white-space:nowrap}
-.g3 .g3-prompt[hidden]{display:none}
-.g3-hint{position:absolute;left:10px;bottom:10px;max-width:52%;font-size:11px;line-height:1.5;background:#fff8e9dd;color:#66563f;padding:5px 10px;border-radius:12px;pointer-events:none}
-.g3-failed{height:auto;min-height:120px}.g3-failed .g3-hud,.g3-failed .g3-canvas{display:none}.g3-failed .g3-hint{position:static;max-width:none;margin:20px;font-size:14px}
-@media(max-width:600px){.g3{height:min(70vh,135vw)}.g3-hint{max-width:44%;font-size:10px}.g3 .g3-spot{font-size:12px;padding:6px 10px}.g3 .g3-hud button{font-size:12px;padding:7px 9px}}
-@media(max-width:600px){.g3-hud{grid-template-columns:repeat(3,auto)}.g3-hint{top:8px;bottom:auto;max-width:70%}.g3 .g3-prompt{top:auto;bottom:112px}}
-
-/* ── 滿版：庭院佔滿視窗寬度與大部分高度 ── */
-header{padding:10px 18px}
-main{max-width:none;padding:12px 16px 6px;grid-template-columns:minmax(0,1fr) 220px;column-gap:14px}
-.intro{margin-bottom:10px;padding:0 4px}.intro .eyebrow,.intro .muted{display:none}.intro h2{font-size:19px;margin:0;letter-spacing:1px}
-.g3{height:max(460px,calc(100dvh - 170px))}
-#notice{margin:8px 6px 0}
-footer{margin:0 16px;padding:12px}
-@media(max-width:1000px){main{display:block;padding:8px}.g3{height:max(420px,calc(100dvh - 300px))}}
-@media(max-width:600px){main{padding:6px 0}.intro{padding:0 10px;margin-bottom:6px}.intro h2{font-size:16px}#garden{border-width:0;border-radius:0}.g3{height:max(380px,calc(100dvh - 330px))}.places{margin:8px 6px 0}#notice{margin:8px 10px 0}}
-
-/* 補運：滑動接引聖光的提示 */
-.g3-swipe{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:88%;text-align:center;background:#fffaf0f5;border:1px solid #ecd9a8;border-radius:20px;padding:12px 18px;box-shadow:0 8px 24px #b8923a33;z-index:2}
-.g3-swipe[hidden]{display:none}
-.g3-swipe p{margin:0 0 4px;font-size:15px;font-weight:600;color:#7a5a2a}
-.g3-pips{font-size:20px;letter-spacing:8px;color:#e2a83a;margin-bottom:8px}
-.g3 .g3-swipe button{background:#e9b949;color:#5a4012;padding:8px 18px;border-radius:16px;font-size:14px}
-
-/* 點同學打氣的小選單、頭頂的打氣字、靜心倒數面板 */
-.g3-cheer{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:92%;text-align:center;background:#fffaf5f5;border:1px solid #ecd3dd;border-radius:20px;padding:10px 14px;box-shadow:0 8px 24px #7a4b5a33;z-index:3}
-.g3-cheer[hidden]{display:none}
-.g3-cheer p{margin:0 0 8px;font-size:14px;font-weight:600;color:#6a4057}
-.g3-cheer div{display:flex;gap:8px;justify-content:center}
-.g3 .g3-cheer button{padding:9px 16px;border-radius:16px;font-size:15px;background:#aa7795;color:#fff}
-.g3 .g3-cheer button[data-cheer=""]{background:#eee4d4;color:#675c49;padding:9px 13px}
-.g3-status.g3-word{font-size:17px;font-weight:800;color:#c2475f;background:#fff3f6f2;border:1px solid #f3c1cf;padding:3px 12px;border-radius:14px;animation:g3pop .35s ease-out}
-@keyframes g3pop{from{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}}
-.g3-med{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#fbfff9f2;border:1px solid #cfe3d2;border-radius:22px;padding:10px 16px;box-shadow:0 8px 24px #4d7a5a2b;z-index:2;white-space:nowrap}
-.g3-med[hidden]{display:none}
-.g3-med .breath{width:34px;height:34px;margin:6px 8px}
-.g3-med b{font-size:14px;color:#4f7a5c}.g3-med p{margin:2px 0 0;font-size:13px;color:#5d6b5c}
-.g3 .g3-med button{background:#e3efe3;color:#4f6b55;padding:7px 14px;border-radius:14px;font-size:13px}
-@media(prefers-reduced-motion:reduce){.g3-status.g3-word{animation:none}}
-
-.intro h2 span{margin-left:1.2em;font-weight:400;color:#8c7a86}
-@media(max-width:600px){.intro h2 span{display:block;margin:2px 0 0;font-size:14px}}
-
-/* 庭院上方的短訊息、心願把關的提示 */
-.g3-toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);max-width:86%;text-align:center;background:#5b4a55ee;color:#fff;font-size:16px;font-weight:600;padding:14px 22px;border-radius:18px;box-shadow:0 10px 30px #0003;z-index:4;pointer-events:none}
-.g3-toast[hidden]{display:none}
-#wish-msg{margin:8px 0;font-size:13px;line-height:1.7;color:#b04a5a}
-#wish-msg:empty{display:none}
-#wish-msg.care{background:#fff3e6;border:1px solid #f0d2a8;color:#7a5326;padding:12px 14px;border-radius:14px;font-size:14px}
-
-/* 登入：人物預覽與造型選擇 */
-.avatar-pick{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;margin:10px 0 14px}
-.avatar-preview{width:200px!important;height:230px!important;border-radius:22px;background:radial-gradient(circle at 50% 35%,#fff8ef,#f6e4ea)}
-.style-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:10px}
-.style-choice{padding:9px 6px;border-radius:14px;background:#f4ece3;color:#675c49;font-size:14px;border:2px solid transparent}
-.style-choice[aria-pressed="true"]{background:#f6dfe8;color:#8a4c69;border-color:#c98aa8;font-weight:700}
-label.check{display:inline-flex;align-items:center;gap:6px;margin:2px 14px 0 2px;font-size:14px}
-label.check input{width:18px;height:18px}
-@media(max-width:520px){.avatar-pick{grid-template-columns:1fr}.avatar-preview{width:170px!important;height:190px!important;margin:0 auto}.style-grid{grid-template-columns:repeat(4,1fr)}.style-choice{font-size:13px;padding:8px 2px}}
-
-/* 登入：十一種造型排成格狀 */
-.student-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:46vh;overflow:auto;padding:4px}
-.student-choice{max-width:none;padding:8px 4px;gap:4px}.student-choice .student-portrait{height:104px}.student-choice img.student-body{height:100%}
-
-/* 小院漫遊指南裡的 QR Code：展示時讓同學用手機掃描進站 */
-.places .qr{order:2;margin:6px 0 0;padding:12px 10px 10px;text-align:center;background:#fffdf8;border:1px dashed #e3c7d4;border-radius:18px}
-.places .qr img{display:block;width:100%;max-width:190px;height:auto;margin:0 auto;border-radius:12px}
-.places .qr figcaption{margin-top:8px;font-size:15px;font-weight:800;letter-spacing:2px;color:#7d506a}
-.places::after{order:3}
-@media(max-width:1000px){.places .qr{display:none}}
-
-/* 數學上神的回話卡 */
-.card.sage-warm{background:#fff7e6;border:1px solid #f0d9a8}.card.sage-firm{background:#eef3f8;border:1px solid #c5d3e2}.card.sage-shock{background:#fff0f0;border:1px solid #f1c3c3}
-.card[class*=sage-]{font-size:16px;line-height:1.9;padding:16px 18px}
-#ask{width:100%}
-
-#wish-msg.care{font-size:18px;font-weight:700;text-align:center;padding:18px 14px}
+.card[class*=sage-]{padding:16px 18px;font-size:16px}
+.sage-warm{background:#fff7e6;border:1px solid #f0d9a8}.sage-firm{background:#eef3f8;border:1px solid #c5d3e2}.sage-shock{background:#fff0f0;border:1px solid #f1c3c3}
 
 /* ── 3D 導覽頁 ── */
-body.showcase{margin:0;overflow:hidden;background:#fbe6dc}
-body.showcase #stage{position:fixed;inset:0;height:100dvh;border:0;border-radius:0}
-body.showcase #stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#5a2f4426 100%)}
+.showcase{overflow:hidden;background:#fbe6dc}
+#stage{position:fixed;inset:0}
+#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#5a2f4426 100%)}
 .g3-show .g3-hud,.g3-show .g3-hint,.g3-show .g3-prompt{display:none}
 .g3-show .g3-canvas{cursor:grab}.g3-show .g3-canvas:active{cursor:grabbing}
-#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,3vw,34px);z-index:5}
-#ui>*{pointer-events:auto}
+#ui{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;padding:clamp(14px,3vw,34px);pointer-events:none}
+#ui a,#ui button{pointer-events:auto}
 .sc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .sc-kicker{margin:0;font-size:11px;letter-spacing:4px;color:#a3687f}
-.sc-head h1{margin:2px 0 0;font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(40px,7vw,84px);line-height:1.05;letter-spacing:.12em;color:#6a3350;text-shadow:0 2px 0 #fff8,0 10px 30px #fff9}
+.sc-head h1{margin:2px 0 0;font-size:clamp(40px,7vw,84px);line-height:1.05;letter-spacing:.12em;color:var(--deep);text-shadow:0 2px 0 #fff8,0 10px 30px #fff9}
 .sc-tag{margin:8px 0 0;font-size:clamp(14px,1.6vw,19px);letter-spacing:.2em;color:#7d506a}
-.sc-cta{flex-shrink:0;padding:14px 26px;border-radius:999px;background:#8f2f35;color:#ffe9b0;font-weight:800;letter-spacing:.12em;text-decoration:none;box-shadow:0 10px 26px #8f2f3544;border:1px solid #ffe08a88}
-.sc-cta:hover{background:#a5373d}
-.sc-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:auto}
-.sc-nav button{padding:10px 18px;border-radius:999px;background:#fffaf3e6;color:#6a4057;border:1px solid #ecd3dd;font-size:14px;font-weight:600;backdrop-filter:blur(6px)}
-.sc-nav button[aria-pressed="true"]{background:#6a3350;color:#fff;border-color:#6a3350}
-.sc-note{margin:12px auto 0;max-width:34em;text-align:center;font-size:15px;line-height:1.8;color:#5d4252;background:#fffaf3d9;padding:8px 18px;border-radius:16px;backdrop-filter:blur(6px)}
-@media(max-width:600px){.sc-cta{padding:10px 16px;font-size:13px}.sc-nav button{padding:8px 12px;font-size:13px}.sc-note{font-size:13px}}
+.sc-cta{flex-shrink:0;padding:14px 26px;border-radius:99px;background:#8f2f35;border:1px solid #ffe08a88;box-shadow:0 10px 26px #8f2f3544;color:#ffe9b0;font-weight:800;letter-spacing:.12em;text-decoration:none}
+.sc-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:auto}
+.sc-nav button{padding:11px 18px;border-radius:99px;background:#fffaf3ee;border:1px solid #ecd3dd;color:#6a4057;font-size:14px}
+.sc-nav button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.sc-note{max-width:34em;margin:12px auto 0;padding:8px 18px;border-radius:16px;background:#fffaf3e6;color:#5d4252;font-size:15px;line-height:1.8;text-align:center}
 
-.tour-link{margin-left:auto;margin-right:12px;padding:7px 14px;border-radius:999px;background:#fff6ee;border:1px solid #ecd3dd;color:#7d506a;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
-
-.sc-head{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;position:static!important;backdrop-filter:none!important}
+/* ── 平板與直立的螢幕：指南改成庭院下方的一排 ── */
+@media(max-width:1000px){
+  .motto{margin-left:4px}.motto span{margin-left:.8em}
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px}
+  .places{flex-direction:row;gap:7px;padding:7px;border-radius:20px}
+  .places h2,.places .qr{display:none}
+  .places button{flex:1 1 0;min-width:0;grid-template-columns:1fr;row-gap:2px;padding:8px 2px;text-align:center}
+  .places i{grid-row:auto}.places b{font-size:14px}.places small{font-size:11px}
+}
+@media(max-width:760px){
+  :root{--head:80px}
+  header{display:grid;grid-template:'brand tour status' 48px 'motto motto motto' 26px / 1fr auto auto;gap:0 7px;padding:3px 12px}
+  .brand h1{font-size:22px;letter-spacing:2px}.brand small{margin-top:3px;font-size:9.5px;letter-spacing:0}
+  .motto{grid-area:motto;margin:0;font-size:min(15px,3.85vw);letter-spacing:0}.motto span{margin-left:.35em}
+  .tour-link,#status{padding:7px 11px;font-size:12px}
+  main{padding:0 0 max(6px,env(safe-area-inset-bottom));gap:6px;min-height:380px}
+  #garden{border-width:0;border-radius:0;box-shadow:none}
+  .places{margin:0 6px;gap:5px;padding:5px}
+  .places button{border-radius:14px;padding:7px 0}.places i{font-size:20px}.places b{font-size:min(12.5px,3.05vw);white-space:nowrap}.places small{display:none}
+  .g3-hud button{min-width:42px;height:42px;padding:0}.g3-hud span,.g3-hud [data-act=mode]{display:none}
+  .g3-hint{top:8px;bottom:auto;left:50%;max-width:94%;transform:translateX(-50%);font-size:11.5px;white-space:nowrap}
+  .g3-hint:not(.g3-seen)~:is(.g3-prompt,.g3-swipe,.g3-cheer,.g3-med){top:46px}
+  .g3-spot{padding:6px 10px;font-size:12px}
+  #notice{bottom:62px;font-size:13.5px}
+  .welcome form{display:block;padding:18px 16px 0}
+  .welcome h2{margin:3px 0 2px;font-size:23px}.welcome .top p{font-size:14px}
+  .student-options{gap:6px;margin-top:14px}.student-choice{flex-basis:calc(25% - 5px)}
+  .student-choice .tile{gap:3px;padding:6px 0 5px;border-radius:14px;font-size:11.5px}
+  .student-choice img{height:clamp(62px,11.5vh,96px)}
+  .field{margin-top:10px}.field input{margin-top:4px;padding:11px 12px}
+  .halo{margin-top:10px}.preview{display:none}
+  .enter{position:sticky;bottom:0;margin:12px -16px 0;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#fffbf600,#fffbf6 14px)}
+  .enter button{padding:14px 12px}.enter .muted{margin-top:6px;font-size:12px;text-align:center}
+  .sc-kicker{font-size:10px;letter-spacing:2px;white-space:nowrap}.sc-cta{padding:10px 16px;font-size:13px}.sc-nav button{padding:9px 13px;font-size:13px}.sc-note{font-size:13px}
+}
+/* 比較矮的手機：造型排成兩列，整個歡迎畫面不用捲動 */
+@media(max-width:760px) and (max-height:640px){
+  .student-options{gap:5px 4px}.student-choice{flex-basis:calc((100% - 20px)/6)}
+  .student-choice .tile{padding:5px 0 4px;border-radius:11px;font-size:min(10.5px,2.8vw);white-space:nowrap}
+}
+/* 橫拿手機：只留最需要的東西，庭院盡量大 */
+@media(max-height:480px) and (orientation:landscape){
+  :root{--head:40px}
+  header{display:flex}.brand small,.motto{display:none}.brand{flex:1}.brand h1{font-size:19px}.tour-link,#status{padding:5px 11px;font-size:12px}
+  main{grid-template-columns:minmax(0,1fr) 58px;grid-template-rows:minmax(0,1fr);gap:6px;min-height:0;padding:0 max(6px,env(safe-area-inset-right)) 0 0}
+  #garden{border-width:0;border-radius:0}
+  .places{flex-direction:column;margin:0;padding:4px}.places h2,.places b,.places small,.places .qr{display:none}.places button{flex:1;padding:0;grid-template-columns:1fr}
+  .g3-hint,.g3-hud span,.g3-hud [data-act=mode]{display:none}.g3-hud button{min-width:42px;height:42px;padding:0}
+  .welcome form{grid-template-columns:250px minmax(0,1fr);column-gap:18px;padding:14px 18px}
+  .welcome .eyebrow,.welcome .top p,.preview{display:none}.welcome h2{margin:0;font-size:22px}
+  .field{margin-top:8px}.field input{margin-top:3px;padding:8px 12px}.halo{gap:9px;margin-top:10px}.halo span{width:28px;height:28px}.enter{align-self:end;margin-top:8px}.enter button{padding:11px}.enter p{margin-top:4px;font-size:11.5px}
+  .student-choice{flex-basis:calc(100%/6 - 8px)}.student-choice .tile{padding:7px 2px 5px;font-size:11px}.student-choice img{height:min(27vh,120px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
