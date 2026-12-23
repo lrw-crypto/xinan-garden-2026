@@ -142,5 +142,6 @@ export class Walker{
 }
 /** 進場位置：散在廣場上，才不會所有人疊在同一點；也不會站到山門的屋簷後面。 */
 export function spawnPoint(random=Math.random){
- for(let n=0;n<40;n++){const a=random()*Math.PI*2,r=Math.sqrt(random()),X=PLAZA.x-1.6+Math.cos(a)*r*3.4,Z=PLAZA.z-1.5+Math.sin(a)*r*1.7;if(!blocked(X,Z)&&!zoneBits(X,Z))return toDb(X,Z)}
+ for(let n=0;n<40;n++){const a=random()*Math.PI*2,r=Math.sqrt(random()),p=toDb(PLAZA.x-1.6+Math.cos(a)*r*3.4,PLAZA.z-1.5+Math.sin(a)*r*1.7),at=toWorld(p.x,p.y); // 用取整之後的位置檢查
+  if(!blocked(...at)&&!zoneBits(...at))return p}
  return places.spawn}
