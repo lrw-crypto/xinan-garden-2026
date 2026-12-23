@@ -64,11 +64,11 @@ export class People{
  /** 分頁從背景切回來：其他人直接出現在目前的位置，不補走剛才的路。 */
  snap(players,uid){for(const [id,a] of this.list){const p=players[id];if(!p||id===uid)continue;const [X,Z]=toWorld(p.x,p.y);a.walker.stop();a.walker.x=X;a.walker.z=Z;a.tx=p.x;a.ty=p.y}}
 
- /** 更新所有人。me 是自己的 Walker（由庭院依滑鼠、鍵盤推動），moved 是自己這一幀走了多遠。 */
+ /** 更新所有人，回傳有沒有人正在動。me 是自己的 Walker（由庭院依滑鼠、鍵盤推動），moved 是自己這一幀走了多遠。 */
  update({players,uid,me,moved:mine,t,dt,camera,cam,jump}){
   const sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw),up=this.up.setFromMatrixColumn(camera.matrixWorld,1),sink=Math.sin(cam.pitch);
   for(const id of this.list.keys())if(!players[id])this.drop(id);
-  let n=0;
+  let n=0,lively=false;
   for(const id in players){
    const p=players[id],a=this.list.get(id)||this.add(id,p),local=id===uid;let moved,x0,z0,w=a.walker;
    if(local){w=me||w;x0=a.X??w.x;z0=a.Z??w.z;moved=mine}
@@ -79,7 +79,7 @@ export class People{
     // 往遠處走是背面，橫向走是側面（朝行進的那一邊），往鏡頭走是正面；留一點緩衝避免在臨界角度來回切換
     if(Math.abs(side)>step*lim){a.view='side';a.flip=side<0?1:-1}else a.view=away>0?'back':'front';
     a.phase+=step/STRIDE*Math.PI}
-   const going=dt>0&&moved/dt>.5;if(!going&&p.state==='blessing')a.view='front'; // 補運時面向大家
+   const going=dt>0&&moved/dt>.5;if(going||a.turn!==undefined||p.state==='blessing')lively=true;if(!going&&p.state==='blessing')a.view='front'; // 補運時面向大家
    a.walk+=((going?1:0)-a.walk)*Math.min(1,dt*(going?14:9));
    const seated=(p.state==='meditating'||p.state==='resting')&&!going&&!w.walking,fk=figureKey(p.style,this.figures),pose=seated?'sit':a.view,key=fk+'-'+pose,face=pose==='side'?a.flip:1;
    // 換方向時像紙片一樣快速轉過去；新的圖還沒載好就先維持原本的樣子
@@ -104,7 +104,7 @@ export class People{
    if(a.name!==p.name){a.name=p.name;a.tag.lastChild.textContent=p.name}
    if(a.status!==status||a.word!==Boolean(word)){a.status=status;a.word=Boolean(word);const el=a.tag.firstChild;el.textContent=status;el.hidden=!status;el.classList.toggle('g3-word',a.word)}
   }
-  this.marks.count=n;this.marks.instanceMatrix.needsUpdate=true}
+  this.marks.count=n;this.marks.instanceMatrix.needsUpdate=true;return lively}
  wear(a,key,fk,pose,face){
   const d=this.figures.styles[fk][pose],P=this.parts(key,d),m=this.skin(key).material;
   // 所有造型用同一個比例尺：以短髮同學的站姿為 1.95 高，耳朵長的自然比較高

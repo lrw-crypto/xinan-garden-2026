@@ -49,7 +49,7 @@ function cheer(_to:string,words:string){
 
 // ── 心願祈福樹 ──
 function wish(){
-  state('praying');
+  if(net.me.state==='walking')state('praying'); // 靜心或排隊中打開時維持原本的狀態
   show('<h2>🌸 心願祈福樹</h2><p>把希望寫下，也給努力一個方向。</p><div class="branch" id="branch" aria-hidden="true"></div><textarea id="wish" maxlength="120" rows="3" aria-label="心願" placeholder="120 字以內。請寫給自己或大家的祝福；不留姓名、聯絡方式，不告白"></textarea><fieldset class="who" aria-label="誰看得到"><label><input type="radio" name="who" value="private" checked><span><b>私密</b>只有自己看得到</span></label><label><input type="radio" name="who" value="public"><span><b>公開</b>讓小院陪你一起祝福，當天凌晨 0 點清空</span></label></fieldset><p id="wish-msg" role="alert"></p><button type="button" id="send">掛上心願卡</button><div id="wishes"></div>');
   const send=$<HTMLButtonElement>('#send');
   send.onclick=()=>run(async()=>{
