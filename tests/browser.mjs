@@ -58,7 +58,7 @@ for(const page of [a,b]){const calls=await page.evaluate(()=>new Promise(done=>r
 
 step('求籤、祈福');
 await a.locator('[data-place="1"]').click();await a.locator('#draw').click();await a.locator('#result .card').waitFor();await a.locator('.close').click();
-await a.locator('[data-place="0"]').click();await a.locator('#wish').fill('每天進步一點點');await a.getByRole('radio',{name:'公開'}).check({force:true});await a.locator('#send').click();await a.getByText('心願已掛上樹梢',{exact:false}).waitFor();await a.getByText('✿ 每天進步一點點').waitFor();
+await a.locator('[data-place="0"]').click();await a.locator('#wish').fill('每天進步一點點');await a.getByRole('radio',{name:'公開'}).check({force:true});await a.locator('#send').click();await a.getByText('心願已掛上樹梢',{exact:false}).waitFor();await a.getByText('✿ 每天進步一點點').first().waitFor();
 assert.equal(Object.values(await db('publicWishes')).at(-1).text,'每天進步一點點');await a.locator('#wish').fill('我想死');await a.locator('#send').click();await a.getByText('請找輔導老師聊聊，好嗎？').waitFor();await a.locator('.close').click();
 
 step('打氣：兩個字顯示在自己頭上');
@@ -67,6 +67,12 @@ await a.evaluate(id=>window.garden.cheer(id,'💪 加油'),uidB);await b.waitFor
 step('靜心：選好時間後自動回到庭院打坐，結束後走出亭子');
 await b.locator('[data-place="2"]').click();await b.getByRole('button',{name:'30 秒',exact:true}).click();await b.getByText(/^剩餘 \d+ 秒$/).waitFor();await b.locator('dialog').waitFor({state:'hidden'});
 assert.equal((await db('players/'+uidB)).state,'meditating');await b.locator('#med-stop').click();await b.waitForFunction(()=>window.garden.players[window.garden.uid].state==='walking');
+
+step('兩個人選到同一個蒲團時，其中一位會換位子');
+await b.locator('[data-place="2"]').click();await b.locator('[data-time="60"]').waitFor();const seat=await db('players/'+uidB);
+await db('players/0first',{method:'PUT',body:JSON.stringify({name:'先來的',style:'cat',color:'#80a891',x:seat.x,y:seat.y,state:'meditating',updatedAt:Date.now()})});
+await b.waitForFunction(([x,y])=>{const me=window.garden.players[window.garden.uid];return me.state==='meditating'&&(me.x!==x||me.y!==y)},[seat.x,seat.y]);
+await db('players/0first',{method:'DELETE'});await b.locator('.close').click();
 
 step('排隊補運：輪到時滑兩下，聖光灑下後得到祝福卡');
 await b.locator('[data-place="3"]').click();await b.locator('#join').click();await b.getByText('輪到你了',{exact:false}).waitFor();
@@ -83,6 +89,11 @@ for(const page of [a,b])assert(await page.evaluate(()=>document.documentElement.
 const qr=await a.locator('.places .qr img').boundingBox();assert(qr.y+qr.height<768&&qr.width>100);
 mkdirSync('test-results',{recursive:true});
 await b.screenshot({path:'test-results/garden-mobile.png'});await a.screenshot({path:'test-results/garden-desktop.png'});
+
+step('同一個瀏覽器開兩個分頁，關掉一個，另一個不會跟著消失');
+const twin=await desktop.newPage();watch(twin);await twin.goto(HOME);await twin.locator('#name').fill('測試小光');await enterButton(twin).click();await twin.locator('dialog').waitFor({state:'hidden',timeout:60000});
+assert.equal(await twin.evaluate(()=>window.garden.uid),uidA);await twin.close();
+await b.waitForTimeout(1500);assert.equal((await db('players/'+uidA))?.name,'測試小光');await b.getByText('2 位同學在線',{exact:false}).waitFor();
 
 step('離開後，另一邊會少一位同學');
 await b.close();await a.getByText('1 位同學在線',{exact:false}).waitFor();

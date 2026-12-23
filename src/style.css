@@ -230,7 +230,7 @@ dialog:has(.qr-large){width:min(660px,calc(100vw - 24px))}
   .halo{margin-top:10px}.preview{display:none}
   .enter{position:sticky;bottom:0;margin:12px -16px 0;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#fffbf600,#fffbf6 14px)}
   .enter button{padding:14px 12px}.enter .muted{margin-top:6px;font-size:12px;text-align:center}
-  .sc-cta{padding:10px 16px;font-size:13px}.sc-nav button{padding:9px 13px;font-size:13px}.sc-note{font-size:13px}
+  .sc-kicker{font-size:10px;letter-spacing:2px;white-space:nowrap}.sc-cta{padding:10px 16px;font-size:13px}.sc-nav button{padding:9px 13px;font-size:13px}.sc-note{font-size:13px}
 }
 /* 比較矮的手機：造型排成兩列，整個歡迎畫面不用捲動 */
 @media(max-width:760px) and (max-height:640px){
