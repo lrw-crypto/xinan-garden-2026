@@ -6,6 +6,7 @@ import {auth,database} from './firebase';
 import {Garden3D,spots,places,type Player} from './garden3d.js';
 import {fortunes} from './fortunes';
 import {checkWish} from './moderation.js';
+import {nameAllowed} from './nickname.js';
 import {sageReply} from './sage.js';
 document.querySelector('#app')!.innerHTML=`<header><div class="brand"><div><h1>輔導寺</h1><small>有心誠則靈，努力自有光。</small></div></div><a class="tour-link" href="${import.meta.env.BASE_URL}showcase.html">✨ 3D 導覽</a><div id="status">尚未進入庭院</div></header><main><div class="intro"><div><div class="eyebrow">A GARDEN FOR YOUR HEART</div><h2>青松伴梅樹——輕鬆，沒事。<span>花開有時，心安有處。</span></h2></div><p class="muted">穿過花影與古亭，<br>為今天的自己留一份溫柔。</p></div><div id="garden"></div><div class="places">${spots.map((s,i)=>`<button data-place="${i}">${['🌸','🎋','🌿','✨','📐'][i]} ${s.name}<span>${['留下一個小小願望','領取今天的鼓勵','跟著呼吸慢下來','為勇氣充充電','說出煩惱，算算陰影面積'][i]}</span></button>`).join('')}<figure class="qr"><img src="${import.meta.env.BASE_URL}art/qr.svg" alt="掃描進入輔導寺的 QR Code" width="180" height="180"><figcaption>掃描進入輔導寺</figcaption></figure></div><p id="notice" role="status"></p></main><footer>不必急著成為誰，今天也請好好照顧自己。<br>匿名陪伴・沒有自由聊天・請勿填寫個人資料</footer><dialog id="modal"></dialog>`;
 const $=(s:string)=>document.querySelector(s) as HTMLElement;
@@ -24,15 +25,21 @@ scene.moved=(x,y)=>{if(!connected)return;if(!medPanel.hidden)stopMeditation();me
 let wantStyle='short+g';
 let saved:{name?:string;color?:string;style?:string}={};try{saved=JSON.parse(localStorage.getItem('garden-profile')||'{}')}catch{}
 show(`<div class="eyebrow">WELCOME HOME</div><h2>歡迎來到輔導寺</h2><p>穿上藍白運動服，一起走進小院。</p><div class="student-options">${studentChoices.map(([code,key,label])=>`<button type="button" class="student-choice" data-student="${code}" aria-label="選擇${label}">${studentPreview(key,label+"，藍白運動服")}<span>${label}</span></button>`).join("")}</div><form id="login"><label>暱稱（1–12 字）<input id="name" maxlength="12" required autocomplete="nickname"></label><input type="hidden" id="style" value="short+g"><label>個人光圈顏色<select id="color"><option value="#d398a6">櫻花粉</option><option value="#80a891">薄荷綠</option><option value="#b4a1cb">薰衣草紫</option><option value="#c9a560">奶油黃</option></select></label><button>帶著希望進入庭院 →</button><p class="muted">匿名登入，暱稱與外觀會保留在這個瀏覽器。</p><p id="login-error" role="alert"></p></form>`);
-($('#name') as HTMLInputElement).value=saved.name||'';($('#style') as HTMLInputElement).value=studentChoices.some(c=>c[0]===saved.style)?saved.style!:saved.style==='bear'?'long+g':'short+g';($('#color') as HTMLSelectElement).value=saved.color||'#d398a6';
+($('#name') as HTMLInputElement).value=nameAllowed(saved.name)?saved.name!:'';($('#style') as HTMLInputElement).value=studentChoices.some(c=>c[0]===saved.style)?saved.style!:saved.style==='bear'?'long+g':'short+g';($('#color') as HTMLSelectElement).value=saved.color||'#d398a6';
 (modal.querySelector('.close') as HTMLElement).style.display='none';
 function highlightStudent(){modal.querySelectorAll<HTMLElement>('[data-student]').forEach(b=>{const selected=b.dataset.student===($('#style') as HTMLInputElement).value;b.setAttribute('aria-pressed',String(selected))})}
 modal.querySelectorAll<HTMLElement>('[data-student]').forEach(b=>b.addEventListener('click',()=>{($('#style') as HTMLInputElement).value=b.dataset.student!;highlightStudent()}));
 highlightStudent();
 
-$('#login').addEventListener('submit',e=>{e.preventDefault();safe(async()=>{const name=($('#name') as HTMLInputElement).value.trim(),style=($('#style') as HTMLInputElement).value,color=($('#color') as HTMLSelectElement).value;if(!name||/[<>\u0000-\u001f]/.test(name))throw Error('請使用合適的暱稱');try{const user=await signInAnonymously(auth);uid=user.user.uid;wantStyle=style;me={name,style,color,x:places.spawn.x,y:places.spawn.y,state:'walking',updatedAt:Date.now()};scene.uid=uid;localStorage.setItem('garden-profile',JSON.stringify({name,style,color}));
+// 其他同學的暱稱在顯示前再檢查一次（舊分頁或改過的程式可能繞過登入檢查），不合適的一律顯示為「同學」
+const checkedNames=new Map<string,string>();
+const publicName=(name:string)=>{let shown=checkedNames.get(name);if(!shown)checkedNames.set(name,shown=nameAllowed(name)?name:'同學');return shown};
+$('#login').addEventListener('submit',e=>{e.preventDefault();safe(async()=>{const field=$('#name') as HTMLInputElement,name=field.value.trim(),style=($('#style') as HTMLInputElement).value,color=($('#color') as HTMLSelectElement).value;$('#login-error').textContent='';
+// 不合適的暱稱直接擋下：清空欄位、留在歡迎畫面，不顯示任何提醒文字
+if(!nameAllowed(name)){field.value='';field.focus();return}
+try{const user=await signInAnonymously(auth);uid=user.user.uid;wantStyle=style;me={name,style,color,x:places.spawn.x,y:places.spawn.y,state:'walking',updatedAt:Date.now()};scene.uid=uid;localStorage.setItem('garden-profile',JSON.stringify({name,style,color}));
 onValue(ref(database,'.info/connected'),snap=>{connected=snap.val()===true;if(connected)safe(async()=>{await onDisconnect(ref(database,'players/'+uid)).remove();await onDisconnect(ref(database,'queue/'+uid)).remove();const mine=ref(database,'players/'+uid);try{await set(mine,me)}catch(err){if(me.style==='human'||me.style==='bear')throw err;me={...me,style:/^(long|pony)/.test(wantStyle)?'bear':'human'};await set(mine,me);tell('這個造型需要先更新資料庫規則；在那之前，其他同學會看到你是短髮或長髮同學。')}});else $('#status').textContent='連線中斷・正在重新連線'});
-onValue(ref(database,'players'),snap=>{const all=snap.val()||{};if(all[uid])all[uid]={...all[uid],x:me.x,y:me.y,style:wantStyle};scene.players=all;$('#status').textContent='● '+Object.keys(all).length+' 位同學在線'},fail);
+onValue(ref(database,'players'),snap=>{const all:Record<string,Player>=snap.val()||{};for(const p of Object.values(all))p.name=publicName(p.name);if(all[uid])all[uid]={...all[uid],x:me.x,y:me.y,style:wantStyle};scene.players=all;$('#status').textContent='● '+Object.keys(all).length+' 位同學在線'},fail);
 onValue(ref(database,'queue'),snap=>{queue=snap.val()||{};processQueue()},fail);
 void sweepPublicWishes().catch(()=>{});scheduleSweep();
 modal.close();}catch(err){$('#login-error').textContent=String(err);throw err}})});
