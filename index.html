@@ -1,1 +1,52 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7efd9"><title>輔導寺</title></head><body><div id="app"></div><script type="module" src="/src/main.ts"></script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>輔導寺</title>
+<meta name="description" content="青松伴梅樹——輕鬆，沒事。走進輔導寺，祈福、求籤、靜心、補運，和同學一起喘口氣。">
+<meta name="theme-color" content="#fffaf5">
+<link rel="icon" href="/art/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/art/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="輔導寺">
+<meta property="og:description" content="青松伴梅樹——輕鬆，沒事。花開有時，心安有處。">
+<meta property="og:url" content="https://lrw-crypto.github.io/xinan-garden-2026/">
+<meta property="og:image" content="https://lrw-crypto.github.io/xinan-garden-2026/art/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/src/style.css">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>輔導寺</h1><small>有心誠則靈，努力自有光。</small></div>
+  <p class="motto"><b>青松伴梅樹——輕鬆，沒事。</b><span>花開有時，心安有處。</span></p>
+  <a class="tour-link" href="showcase.html">✨ <span>3D 導覽</span></a>
+  <div id="status">尚未進入庭院</div>
+</header>
+<main>
+  <section class="stage">
+    <div id="garden" class="g3 g3-loading">
+      <picture class="g3-poster"><source media="(max-aspect-ratio: 1/1)" srcset="/art/poster-tall.webp"><img src="/art/poster.webp" alt="" fetchpriority="low"></picture>
+      <p class="g3-wait">庭院的花正在開……</p>
+    </div>
+    <p id="notice" role="status"></p>
+  </section>
+  <nav class="places" aria-label="小院漫遊指南">
+    <h2>小院漫遊指南</h2>
+    <button type="button" data-place="0"><i>🌸</i><b>心願祈福樹</b><small>留下一個小小願望</small></button>
+    <button type="button" data-place="1"><i>🎋</i><b>暖心求籤</b><small>領取今天的鼓勵</small></button>
+    <button type="button" data-place="2"><i>🌿</i><b>靜心亭子</b><small>跟著呼吸慢下來</small></button>
+    <button type="button" data-place="3"><i>✨</i><b>補運光苗</b><small>為勇氣充充電</small></button>
+    <button type="button" data-place="4"><i>📐</i><b>數學上神</b><small>說出煩惱，算算陰影面積</small></button>
+    <button type="button" class="qr" title="點一下放大"><img src="/art/qr.svg" alt="掃描進入輔導寺的 QR Code，點一下放大" width="180" height="180" decoding="async"><span>掃描進入輔導寺</span></button>
+  </nav>
+</main>
+<footer>不必急著成為誰，今天也請好好照顧自己。<br>匿名陪伴・沒有自由聊天・請勿填寫個人資料</footer>
+<dialog id="modal"></dialog>
+<noscript>請開啟瀏覽器的 JavaScript，才能走進輔導寺。</noscript>
+</body>
+</html>
